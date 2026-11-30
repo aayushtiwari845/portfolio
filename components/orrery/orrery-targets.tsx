@@ -24,7 +24,7 @@ import { sceneTargets } from "@/lib/orrery/scene";
  *   (WCAG 2.4.3), so the roles come first, chronologically, then the projects
  *   in their published order.
  */
-export function OrreryTargets() {
+export function OrreryTargets({ standalone = false }: { standalone?: boolean } = {}) {
   return (
     <div
       aria-label="Bodies in the orrery"
@@ -36,7 +36,7 @@ export function OrreryTargets() {
         <Link
           className="orrery-target"
           data-orrery-target={target.id}
-          href={target.href ?? `#${target.sectionId}`}
+          href={target.href ?? (standalone ? `/portfolio#${target.id}` : `#${target.sectionId}`)}
           key={target.id}
         >
           <span aria-hidden="true" className="orrery-target__ring" />

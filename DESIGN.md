@@ -1,60 +1,31 @@
 # Portfolio presentation
 
-Updated 27 October 2026. This specification replaces the earlier full-screen, alternating-column Orrery composition.
+Updated 6 November 2026. Document follows a collaborative engineering canvas inspired by https://califa.github.io/swarm-site/. See SWARM-OVERHAUL.md for the reference analysis, plan and implementation rationale.
 
-## Reading experience
+## Document composition
 
-Document is the landing presentation on every full page load, on mobile and desktop. Old local-storage view preferences do not change that. The reader can explicitly open Orrery, and that choice lasts through client navigation in the current document. Light and dark theme preferences remain independently persistent.
+The homepage opens with a split hero: Aayush's introduction and real calls to action on the left, linked project nodes on the right. A strip names actual internship organisations. Experience uses ruled rows; featured projects pair summaries with visible architecture figures; other projects and capabilities form grids. Education sits in a dark technical panel. A split contact section closes the document.
 
-The first screen answers who Aayush is, what he builds, and his availability. The headline, concise introduction, primary project link, and résumé link lead. A full-viewport SVG background uses wireframe planes and connections that evolve with reading position. The graphic stays behind the page and does not occupy a hero card. Location, recent experience, and education are supporting information.
+A continuous 1120px frame, cool paper (#f8f9fa), black ink (#121417), muted grey, fine rules and violet accents establish the visual system. Controls and diagrams have modest radii. Large typography has tight tracking. Mobile reflows at 760px rather than scaling the desktop canvas. Dark mode uses neutral charcoal and violet.
 
-The homepage follows experience, selected projects, capabilities, background, and contact. Section labels and navigation use plain language. Project findings and their qualifications remain visible; detailed contributions, architecture diagrams, and trade-offs are expandable. Native details elements work without a client runtime.
+## Construction motion
 
-## Type and hierarchy
+ConstructionSwarm draws coloured arrow cursors in a transparent fixed canvas. An intersection observer queues real DOM elements. Up to four desktop workers or two mobile workers trace selections, reveal headings, and show temporary guides, handles and dimension badges. Completed elements are not reconstructed. Free agents orbit a loose, roughly circular formation with three soft bulges and individual radial drift around a resting pointer. Cursor arrows are approximately 15px, 30% smaller than the original version. Movement breaks the formation into a trailing flock with damped pursuit; stopping reforms the rounded flock. The orbit stays alive while the pointer remains on the page. Without a pointer, rendering fades and sleeps after ten seconds without activity. The renderer caps pixel ratio at 1.5 and uses nine mobile or 50 desktop agents. Pointer proximity repels agents, and a swept-path impulse sends nearby cursors flying on fast passes before a damped return to formation.
 
-Space Grotesk is the display face, Inter Tight is the reading face, and JetBrains Mono is reserved for short metadata. Body copy is generally 17–18px with 1.65–1.75 line height. Labels are at least 12px, normal controls at least 14px, and supporting prose generally 15–16px. Long prose stays within roughly 60–66 characters per line.
+Semantic server-rendered content stays available independently of the animation. Pause/play is always accessible during active Document presentation. Reduced motion, data saving, hidden tabs and Orrery disable rendering. Leaving the homepage cleans up listeners, observers, temporary masks and frames. Animation is decorative and is not a claim of live AI agents editing the site.
 
-Headings use a restrained hierarchy and enough line height to avoid cramped wrapping. Navigation uses sentence-case reading text rather than small uppercase telemetry. Touch controls have 44px targets. A single blue-violet accent distinguishes actions and findings; semantic project colors remain in the scene.
+## Orrery and other routes
 
-## Orrery
+Document remains the first-visit presentation. Orrery is explicitly selected, keeps its original title block and scene, and never overlaps Document's new hero. Project and resume routes retain their existing reading surfaces. Theme preference remains persistent. The Document palette and grid are scoped to the homepage.
 
-The scene and the reading surface never overlap.
+## Content boundaries
 
-- At 1100px and above, the scene occupies a fixed panel on the right; the reading column stays on the left.
-- Below 1100px, the scene is a bounded illustration above the document. It scrolls away naturally.
-- No floating bottom caption, alternating text columns, forced viewport-height rows, or prose scrim remains.
-- A collapsed explanation in the reading flow preserves the scene's measurement boundaries.
-- Labels are opaque, collision-checked, and clipped to the scene's own dimensions. Hidden targets leave the keyboard and accessibility tree.
-- Dense moon labels and evidence clouds are omitted from the homepage scene. The corresponding information stays available as readable text and case studies.
+All project facts and links come from data/portfolio.ts. The fraud benchmark is simulated and collaborative; CivicLens is an archival utility, not a case-management system; the degree remains in progress; negative evaluation results remain visible. Project figure captions retain their exact qualifications. No invented customer claims, metrics, awards or performance evidence are introduced.
 
-Orrery-specific layout rules require the homepage stage to exist. Navigating to a case study or résumé cannot inherit the narrow homepage column.
+## Source map
 
-## Motion and rendering
-
-Document uses six oversized static SVG motifs: prisms, circuits, layered planes, a helix, ribbons, and a fan. Each chapter selects a primary motif and one subdued companion. Only those two HTML wrappers are promoted for compositing. Native CSS scroll timelines animate their transforms in supporting browsers; a two-transform animation-frame fallback supports older browsers. SVG paths, gradients, and inherited progress variables never change during scrolling. Reduced motion, data saving, hidden tabs, and Orrery mode stop the motion; the document retains a static composition.
-
-The WebGL renderer loads only after the reader chooses Orrery. It pauses in Document mode, offscreen, and in hidden tabs. The scene has a separate Pause/Play motion control. Reduced motion renders static frames and removes transitions. Graphics failure returns the reader to Document.
-
-Section entrances are short, subtle, and progressive: content is visible before enhancement and remains accessible without JavaScript. Case-study reading panels are opaque so the backdrop cannot reduce text contrast.
-
-## Source ownership
-
-- `data/portfolio.ts`: facts, project descriptions, homepage copy, and evidence boundaries.
-- `app/globals.css`: base document, route, dialog, and component styling.
-- `app/presentation.css`: current shared presentation and responsive refinements.
-- `app/orrery.css`: scene targets, scene panel, and Orrery-specific layout.
-- `components/orrery/`: explicit mode selection and scene lifecycle.
-- `app/document.css`: homepage Document-only chapter rhythm and soft surfaces.
-- `components/visuals/document-backdrop.tsx`: scroll-driven SVG background.
-
-Preserve the existing factual qualifications. The fraud pipeline is an academic collaboration measured in a simulated local benchmark; CivicLens is an archive utility and dashboard; the B.Tech is in progress; negative evaluation results stay attached to their claims.
-
-## Document section rhythm
-
-The Document homepage follows one visual style: chapter numbers in the margin, soft rounded reading surfaces, and a single chapter gap (88px desktop, 56px phone). Heading-to-content spacing is 28px desktop and 24px phone; adjacent entries use 20px. Full-width section rules, animated rule backgrounds, and repeated entry/disclosure borders are removed in this view. Metadata, projects, experience, capabilities, and contact share the same surface language. These rules are scoped to the homepage Document and do not restyle Orrery or project/resume routes.
-
-## Scroll performance and content reveals
-
-Document blocks reveal once with a short opacity/10px translation transition. An 80px positive observer margin starts reveals before tall cards enter the screen. Initial content is visible immediately. Keyboard focus and opened disclosures reveal their content without waiting for a transition. Reduced motion, data saving, and JavaScript-disabled states keep content visible.
-
-Pending reveal positions are measured on layout changes and consumed from a sorted cache during scrolling. Scrolling does not call element bounding-box APIs. Artwork chapter changes are observed separately, and supporting browsers run the continuous background movement through native CSS scroll timelines rather than JavaScript style updates. Hidden artwork is neither animated nor promoted into persistent GPU layers.
+- app/document.css: complete Document visual system and mobile layout.
+- components/sections/document-hero.tsx: introduction, project map and experience strip.
+- components/visuals/construction-swarm.tsx: construction scheduler and cursor animation.
+- components/sections/home-sections.tsx: shared content and project figures.
+- components/orrery/: optional orbital presentation.

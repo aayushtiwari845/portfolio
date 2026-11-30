@@ -1,19 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-import { SectionLink } from "@/components/layout/section-link";
 import { Reveal } from "@/components/motion/reveal";
 import { CompanyMark } from "@/components/ui/company-mark";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { ExternalLink } from "@/components/ui/external-link";
 import { ProjectVisual } from "@/components/work/project-visual";
-import { ORRERY_CAPTION } from "@/data/orrery";
-import {
-  CLOSING_WAYPOINT,
-  ESTABLISHING_WAYPOINT,
-  sideForWaypoint,
-  waypointForTarget,
-} from "@/lib/orrery/scene";
 import {
   homepageContent,
   homepageProjectEvidence,
@@ -34,8 +26,8 @@ function getHomepageProject(slug: ProjectSlug) {
 }
 
 const homepageProjects = homepageProjectSlugs.map(getHomepageProject);
-const featuredProjects = homepageProjects.slice(0, 3);
-const referencedProjects = homepageProjects.slice(3);
+const featuredProjects = homepageProjects.slice(0, 4);
+const referencedProjects = homepageProjects.slice(4);
 
 const capabilityDomains = homepageContent.capabilities.domains;
 
@@ -46,23 +38,12 @@ const domainNames = {
   product: "Product",
 } as const;
 
-/** The document's numbered outline. It is also the primary navigation. */
-export const documentSections = [
-  { id: "experience", number: "1", label: "Experience", note: `${portfolio.experiences.length} roles` },
-  { id: "work", number: "2", label: "Selected work", note: `${projects.length} systems` },
-  { id: "capabilities", number: "3", label: "Capabilities", note: `${capabilityDomains.length} domains` },
-  { id: "background", number: "4", label: "Background", note: "Education" },
-  { id: "contact", number: "5", label: "Contact", note: "Direct" },
-] as const;
-
 function DocSection({
   id,
   number,
   rail,
   title,
   lede,
-  waypoint,
-  side,
   children,
 }: {
   id: string;
@@ -70,106 +51,25 @@ function DocSection({
   rail: string;
   title: string;
   lede?: string;
-  /** The camera stop this section holds, when its rows do not carry their own. */
-  waypoint?: number;
-  /** Which side the heading takes; rows below it alternate from there. */
-  side?: "left" | "right";
   children: ReactNode;
 }) {
   return (
     <section
       aria-labelledby={`${id}-heading`}
       className="doc-section"
-      data-orrery-waypoint={waypoint}
       id={id}
     >
-      <div className="doc-rail" data-orrery-side={side}>
+      <div className="doc-rail">
         <span className="doc-num">§{number}</span>
         <span className="doc-rail-label">{rail}</span>
       </div>
       <div className="doc-body">
-        <Reveal side={side}>
+        <Reveal>
           <h2 className="doc-title" id={`${id}-heading`}>{title}</h2>
           {lede ? <p className="doc-lede">{lede}</p> : null}
         </Reveal>
         {children}
       </div>
-    </section>
-  );
-}
-
-export function TitleBlock() {
-  const current = portfolio.experiences[0];
-  const { education, identity } = portfolio;
-
-  return (
-    <section
-      aria-labelledby="doc-title"
-      className="titleblock"
-      data-orrery-side="left"
-      data-orrery-waypoint={ESTABLISHING_WAYPOINT}
-    >
-        <p className="titleblock-doctype">
-          <span>Engineering portfolio</span>
-          <span className="figure-value">Updated {portfolio.metadata.lastUpdated}</span>
-        </p>
-
-        <div className="titleblock-grid">
-          <Reveal className="titleblock-intro">
-            <p className="titleblock-name">{identity.displayName}</p>
-            <h1 className="titleblock-title" id="doc-title">{identity.headline}</h1>
-            <p className="titleblock-abstract">{identity.introduction}</p>
-            <p className="titleblock-status">{identity.availability}</p>
-            <div className="titleblock-actions">
-              <Link className="link" href="#work">Explore my work</Link>
-              <Link className="secondary-cta" href="/resume">Read my résumé</Link>
-            </div>
-          </Reveal>
-
-          <div className="titleblock-aside">
-            <Reveal delay={0.06}>
-            <dl className="titleblock-meta">
-              <div className="meta-row">
-                <dt>Based in</dt>
-                <dd>{identity.location}</dd>
-              </div>
-              <div className="meta-row">
-                <dt>Recently</dt>
-                <dd>
-                  {current.role}, {current.company}
-                  <br />
-                  <span className="figure-value">{current.period}</span>
-                </dd>
-              </div>
-              <div className="meta-row">
-                <dt>Education</dt>
-                <dd>
-                  {education.degree} in {education.field}
-                  <br />
-                  <span className="figure-value">{education.period} · CGPA {education.cgpa}</span>
-                </dd>
-              </div>
-            </dl>
-            </Reveal>
-          </div>
-        </div>
-
-        <Reveal delay={0.1}>
-          <nav aria-label="Document contents" className="contents">
-            {documentSections.map((section) => (
-              <SectionLink className="contents-row" href={`#${section.id}`} key={section.id}>
-                <span className="contents-num">§{section.number}</span>
-                <span className="contents-label">{section.label}</span>
-                <span className="contents-note">{section.note}</span>
-              </SectionLink>
-            ))}
-          </nav>
-        </Reveal>
-
-        <details className="orrery-guide">
-          <summary>How to read the orrery</summary>
-          <p>{ORRERY_CAPTION}</p>
-        </details>
     </section>
   );
 }
@@ -181,7 +81,6 @@ export function ExperienceSection() {
       lede={homepageContent.experience.introduction}
       number="1"
       rail="Experience"
-      side="left"
       title={homepageContent.experience.title}
     >
       <div className="doc-block">
@@ -189,10 +88,9 @@ export function ExperienceSection() {
           <Reveal
             as="div"
             className="entry"
+            id={experience.id}
             delay={index * 0.04}
             key={experience.id}
-            side={sideForWaypoint(waypointForTarget[experience.id] ?? 0)}
-            waypoint={waypointForTarget[experience.id]}
           >
             <div>
               <p className="entry-when figure-value">{experience.period}</p>
@@ -231,7 +129,6 @@ export function WorkSection() {
       lede={homepageContent.work.introduction}
       number="2"
       rail="Selected work"
-      side="right"
       title={homepageContent.work.title}
     >
       <div className="doc-block">
@@ -253,11 +150,9 @@ export function WorkSection() {
           return (
             <Reveal
               as="div"
-              className="work-entry"
+              id={`project-${project.slug}`} className="work-entry"
               delay={index * 0.03}
               key={project.slug}
-              side={sideForWaypoint(waypointForTarget[project.slug] ?? 0)}
-              waypoint={waypointForTarget[project.slug]}
             >
               <article>
                 <div className="work-head">
@@ -323,6 +218,11 @@ export function WorkSection() {
                       </div>
                     </details>
                   </div>
+                  <figure className="document-project-map">
+                    <div className="studio-figure-bar"><span>Architecture / {project.title}</span><span aria-hidden="true">↗</span></div>
+                    <ProjectVisual kind={project.visualKind} />
+                    <figcaption>{project.figureCaption}</figcaption>
+                  </figure>
                 </div>
               </article>
             </Reveal>
@@ -338,10 +238,8 @@ export function WorkSection() {
               as="div"
               delay={index * 0.03}
               key={project.slug}
-              side={sideForWaypoint(waypointForTarget[project.slug] ?? 0)}
-              waypoint={waypointForTarget[project.slug]}
             >
-              <article className="reflist-row">
+              <article id={`project-${project.slug}`} className="reflist-row">
                 <span className="reflist-num figure-value">§2.{featuredProjects.length + index + 1}</span>
                 <h3 className="reflist-title">
                   <Link href={`/projects/${project.slug}`}>{project.title}</Link>
@@ -373,8 +271,6 @@ export function CapabilitiesSection() {
       lede={homepageContent.capabilities.introduction}
       number="3"
       rail="Capabilities"
-      side="left"
-      waypoint={CLOSING_WAYPOINT}
       title={homepageContent.capabilities.title}
     >
       <div className="doc-block cap-table">
@@ -422,8 +318,6 @@ export function BackgroundSection() {
       id="background"
       number="4"
       rail="Background"
-      side="right"
-      waypoint={CLOSING_WAYPOINT}
       title={homepageContent.background.title}
     >
       <div className="doc-block">

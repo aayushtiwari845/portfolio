@@ -3,14 +3,16 @@ export type VisualKind =
   | "tracepilot"
   | "fraud"
   | "civiclens"
-  | "ipo";
+  | "ipo"
+  | "rolecall";
 
 export type ProjectSlug =
   | "conclave"
   | "tracepilot"
   | "real-time-fraud-detection"
   | "civiclens"
-  | "indian-ipo-analytics";
+  | "indian-ipo-analytics"
+  | "rolecall";
 
 export interface ProjectMetric {
   readonly value: string;
@@ -52,6 +54,7 @@ export interface Project {
   readonly summary: string;
   readonly repository: string;
   readonly demoUrl?: string;
+  readonly evaluationUrl?: string;
   readonly artifact?: ProjectArtifact;
   readonly ownershipNote?: string;
   readonly status: string;
@@ -184,11 +187,11 @@ export const portfolio = {
     website: "https://aayushktiwari.tech",
   },
   navigation: [
-    { label: "Experience", href: "/#experience" },
-    { label: "Work", href: "/#work" },
-    { label: "Capabilities", href: "/#capabilities" },
-    { label: "Background", href: "/#background" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Experience", href: "/portfolio#experience" },
+    { label: "Work", href: "/portfolio#work" },
+    { label: "Capabilities", href: "/portfolio#capabilities" },
+    { label: "Background", href: "/portfolio#background" },
+    { label: "Contact", href: "/portfolio#contact" },
     { label: "Résumé", href: "/resume" },
   ],
   education: {
@@ -1049,6 +1052,61 @@ export const portfolio = {
       seoDescription:
         "Explore Aayush Tiwari's Indian IPO Analytics project covering 63 NSE/BSE IPOs, 27 sectors, regression, clustering, and an interactive Dash dashboard.",
     },
+    {
+      slug: "rolecall",
+      index: "06",
+      title: "Rolecall",
+      subtitle: "Explainable job search for students and new graduates in India",
+      summary: "Rolecall turns company job boards into a searchable index for early-career applicants. Each résumé match shows which skills line up, whether the location works and where the experience requirement is a stretch.",
+      repository: "https://github.com/aayushtiwari845/rolecall",
+      demoUrl: "https://rolecall-gamma.vercel.app/",
+      evaluationUrl: "https://rolecall-gamma.vercel.app/evals",
+      status: "Deployed web application with a public ranking evaluation",
+      role: "Built the ingestion worker, search and recommendation service, and applicant-facing web app.",
+      domain: "Search / Recommender Systems",
+      stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "ONNX Runtime", "Next.js"],
+      problem: "A listing can match a graduate’s skills and still ask for years of experience. How can an applicant find relevant openings and see why each one appeared?",
+      constraints: [
+        "Company boards describe seniority and location in different ways.",
+        "The same opening can appear on several boards or disappear between crawls.",
+        "Embedding and indexing need to fit within a free-tier compute budget.",
+      ],
+      overview: [
+        "A student can search for a role in plain language, compare it against a résumé and save it to an application tracker. The scorecard exposes the skills, location and experience signals behind a match.",
+        "A background worker collects listings, extracts requirements and groups duplicates. Both search and the assistant draw from this index, so a suggested opening can be traced to its posting.",
+      ],
+      highlights: [
+        "Combines exact terms such as a framework name with semantic matches for related work.",
+        "Embeds postings locally on CPU and stores vectors alongside full-text search in PostgreSQL.",
+        "Connects saved jobs, applications and alerts to the same job records.",
+      ],
+      decisions: [
+        { title: "Combine two ways to retrieve a role", choice: "Merge full-text and vector results with reciprocal rank fusion before reranking.", rationale: "A short skills query and a description of a desired role provide different clues.", tradeoff: "Two indexes must stay current as listings change." },
+        { title: "Allow for a missed crawl", choice: "Close a company-board listing after two consecutive complete runs miss it.", rationale: "One incomplete response could otherwise hide an opening that is still available." },
+      ],
+      metrics: [
+        { value: "28", label: "evaluation personas", detail: "Profiles used in the repository’s offline recommender study." },
+        { value: "909", label: "graded pairs", detail: "Persona and role combinations judged for relevance in that study." },
+      ],
+      validation: [
+        "The repository documents a relevance study across 28 personas, including 12 fresh profiles judged after tuning.",
+        "On those fresh profiles the tuned weights gained 0.07 nDCG@10, with p = 0.13. This comparison did not establish a statistically significant improvement.",
+      ],
+      limitations: [
+        "Relevance grades describe the evaluation profiles and indexed jobs. Interview and hiring outcomes were outside the study.",
+        "Coverage depends on accessible company boards. Location and experience requirements can be ambiguous even when a listing is current.",
+      ],
+      architecture: [
+        { id: "boards", label: "Company boards", detail: "Collect and normalise job postings", kind: "source" },
+        { id: "index", label: "Search index", detail: "Full-text terms and local embeddings", kind: "process" },
+        { id: "fusion", label: "Rank fusion", detail: "Combine lexical and semantic candidates", kind: "process" },
+        { id: "rank", label: "Fit scoring", detail: "Weigh skills, seniority and location", kind: "decision" },
+        { id: "card", label: "Scorecard", detail: "Show the opening and its match reasons", kind: "output" },
+      ],
+      visualKind: "rolecall",
+      figureCaption: "Recorded views of Rolecall’s job index, personalised scorecard and search results.",
+      seoDescription: "Explore Rolecall, Aayush Tiwari’s explainable job search and recommendation system for students and new graduates in India, with hybrid retrieval and offline ranking evaluations.",
+    },
   ],
   metadata: {
     siteUrl: "https://aayushktiwari.tech",
@@ -1057,7 +1115,7 @@ export const portfolio = {
     description:
       "Portfolio of Aayush Tiwari, a software and AI engineer building backend systems, real-time data infrastructure, ML platforms, and applied AI products.",
     locale: "en_IN",
-    lastUpdated: "2026-10-26",
+    lastUpdated: "2026-11-30",
   },
   about:
     "I am studying Artificial Intelligence & Data Science in Mumbai, with graduation expected in July 2027. My interests sit between backend engineering, data infrastructure, and applied AI.",
@@ -1118,6 +1176,7 @@ export const homepageContent = {
  * which continues to drive static routes and cyclic next-project navigation.
  */
 export const homepageProjectSlugs = [
+  "rolecall",
   "tracepilot",
   "conclave",
   "real-time-fraud-detection",
@@ -1126,6 +1185,7 @@ export const homepageProjectSlugs = [
 ] as const satisfies readonly ProjectSlug[];
 
 export const homepageProjectEvidence = {
+  rolecall: { label: "Ranking evaluation", statement: "Tuning improved average ranking on fresh profiles, but the measured gain did not reach statistical significance." },
   tracepilot: {
     label: "Model gate",
     statement:

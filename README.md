@@ -11,7 +11,7 @@ The durable visual decisions live in [`DESIGN.md`](DESIGN.md); the product truth
 - Next.js App Router, React, and strict TypeScript
 - Tailwind CSS v4 with a custom design-token layer
 - Space Grotesk, Inter Tight, and JetBrains Mono, self-hosted through `next/font`
-- Native CSS motion, a scroll-driven SVG background, hand-authored project figures, and an optional WebGL Orrery
+- Native CSS motion, a collaborative cursor canvas, hand-authored project figures, and an optional WebGL Orrery
 - Radix primitives and `cmdk` for accessible interactive controls
 - Vitest and Testing Library for focused automated coverage
 - ESLint flat config and GitHub Actions for delivery checks
@@ -100,8 +100,9 @@ Keep these evidence boundaries intact when editing public copy or structured dat
 ## Performance and progressive enhancement
 
 - Core content is server-rendered and remains readable before client enhancement runs.
-- Document uses six larger vector motifs behind the page. Two composited HTML layers follow native CSS scroll timelines, with a small fallback for older browsers; no textures or graphics runtime are needed.
-- Reduced motion leaves the vector background static. Document has no autonomous animation loop; Orrery retains its pause control, and hidden visuals stop rendering.
+- Document uses a ruled engineering canvas with coloured cursor agents that assemble section outlines and headings. See `SWARM-OVERHAUL.md` for the reference analysis and implementation plan.
+- Reduced motion and data saving disable the cursor animation. Document includes pause/play, a rotating triangular cursor orbit at rest, and an inertial chase during pointer movement. It sleeps after inactivity without a pointer and stops in hidden tabs or Orrery mode.
+- Cursor workers trace temporary selections and guides over semantic HTML. Mobile reflows the layout and uses fewer workers. The native pointer and all document links remain functional.
 - Project figures remain hand-authored SVGs showing real pipelines. The optional WebGL scene loads only after the reader selects Orrery; it never promotes a visitor automatically.
 - CSS-native motion and the small custom renderer avoid a general-purpose animation runtime. The scene occupies a separate panel, so it cannot overlap reading content.
 

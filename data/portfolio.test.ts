@@ -20,6 +20,7 @@ const expectedSlugs = [
   "real-time-fraud-detection",
   "civiclens",
   "indian-ipo-analytics",
+  "rolecall",
 ] as const;
 
 function expectValidUrl(value: string, protocols: readonly string[]): void {
@@ -30,10 +31,10 @@ function expectValidUrl(value: string, protocols: readonly string[]): void {
 }
 
 describe("portfolio data", () => {
-  it("contains exactly five projects with stable, unique slugs", () => {
+  it("contains exactly six projects with stable, unique slugs", () => {
     const slugs = projects.map((project) => project.slug);
 
-    expect(projects).toHaveLength(5);
+    expect(projects).toHaveLength(6);
     expect(slugs).toEqual(expectedSlugs);
     expect(new Set(slugs).size).toBe(projects.length);
     expect(getProjectStaticParams()).toEqual(
@@ -151,6 +152,7 @@ describe("portfolio data", () => {
 
   it("uses a homepage-only project order without changing canonical routes", () => {
     expect(homepageProjectSlugs).toEqual([
+      "rolecall",
       "tracepilot",
       "conclave",
       "real-time-fraud-detection",

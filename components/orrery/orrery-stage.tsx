@@ -28,7 +28,7 @@ function overlaps(a: LabelBox, b: LabelBox) {
 }
 
 /** A separate illustration pane. Rendering starts only after an explicit choice. */
-export function OrreryStage() {
+export function OrreryStage({ standalone = false }: { standalone?: boolean } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const motionButtonRef = useRef<HTMLButtonElement>(null);
@@ -235,6 +235,7 @@ export function OrreryStage() {
     window.addEventListener(THEME_CHANGE_EVENT, remeasure);
     window.addEventListener("resize", remeasure);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    if (standalone) applyView("orrery");
     handleViewChange();
 
     return () => {
@@ -249,13 +250,14 @@ export function OrreryStage() {
       handle?.destroy();
       root.style.removeProperty("--spill-rgb");
       delete root.dataset.orrery;
+      if (standalone) applyView("document");
     };
-  }, []);
+  }, [standalone]);
 
   return (
     <div aria-hidden="true" aria-label="Interactive project orrery" className="orrery-stage" inert ref={rootRef} role="region">
       <canvas aria-hidden="true" className="orrery-canvas" ref={canvasRef} />
-      <OrreryTargets />
+      <OrreryTargets standalone={standalone} />
       <button aria-pressed="false" className="orrery-motion-toggle" ref={motionButtonRef} type="button">
         Pause motion
       </button>

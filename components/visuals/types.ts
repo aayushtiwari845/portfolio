@@ -3,7 +3,8 @@ export type ProjectVisualKind =
   | "tracepilot"
   | "fraud"
   | "civiclens"
-  | "ipo";
+  | "ipo"
+  | "rolecall";
 
 export interface ProjectVisualProps {
   active?: boolean;

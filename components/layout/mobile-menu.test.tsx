@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MobileMenu } from "./mobile-menu";
 
 const navigation = [
-  { label: "Experience", href: "/#experience" },
-  { label: "Work", href: "/#work" },
-  { label: "Capabilities", href: "/#capabilities" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Experience", href: "/portfolio#experience" },
+  { label: "Work", href: "/portfolio#work" },
+  { label: "Capabilities", href: "/portfolio#capabilities" },
+  { label: "About", href: "/portfolio#about" },
+  { label: "Contact", href: "/portfolio#contact" },
   { label: "Résumé", href: "/resume" },
 ] as const;
 
@@ -21,7 +21,7 @@ interface HarnessProps {
 
 function MobileMenuHarness({
   activeSection = "work",
-  pathname = "/",
+  pathname = "/portfolio",
 }: HarnessProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);

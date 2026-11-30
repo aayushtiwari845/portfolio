@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-import { OrreryBackdrop } from "@/components/orrery/orrery-backdrop";
+import { CompanyMark } from "@/components/ui/company-mark";
+import { PrintResume } from "@/components/ui/print-resume";
 import { ExternalLink } from "@/components/ui/external-link";
-import { portfolio, projects } from "@/data/portfolio";
+import { portfolio, homepageProjectSlugs } from "@/data/portfolio";
+import { getProject } from "@/lib/portfolio";
 import { getResumeDownload } from "@/lib/resume";
 
 export const metadata: Metadata = {
@@ -14,16 +16,13 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
+  const projects = homepageProjectSlugs.map(slug => getProject(slug)!);
   const featuredProjects = projects.slice(0, 3);
   const additionalProjects = projects.slice(3);
   const download = getResumeDownload();
 
   return (
     <main className="resume-page" id="main-content">
-      {/* Parked on the star, which is where the orrery sends people who click
-          it. The résumé is the one document that is about the author rather
-          than about a project, so it gets the author's own body behind it. */}
-      <OrreryBackdrop slug="star" />
       <div className="case-shell">
         <Link className="case-breadcrumb resume-back" href="/">
           <ArrowLeft aria-hidden="true" size={14} /> Return to portfolio
@@ -36,6 +35,7 @@ export default function ResumePage() {
             <a href={portfolio.links.email}>{portfolio.identity.email}</a>
             <ExternalLink href={portfolio.links.github}>GitHub</ExternalLink>
             <ExternalLink href={portfolio.links.linkedin}>LinkedIn</ExternalLink>
+            <PrintResume />
             {download ? (
               <a download href={download.href}>Download {download.sizeLabel}</a>
             ) : null}
@@ -53,7 +53,7 @@ export default function ResumePage() {
             {portfolio.experiences.map((experience) => (
               <article className="resume-entry" key={experience.id}>
                 <div className="resume-entry-head">
-                  <h3>{experience.company} · {experience.role}</h3>
+                  <h3><CompanyMark company={experience.id} />{experience.company} · {experience.role}</h3>
                   <span className="technical-label">{experience.period}</span>
                 </div>
                 <p>{experience.summary}</p>
@@ -118,7 +118,7 @@ export default function ResumePage() {
         </section>
 
         <div className="resume-close">
-          <Link className="secondary-cta" href="/#contact">
+          <Link className="secondary-cta" href="/portfolio#contact">
             Start a conversation <ArrowUpRight aria-hidden="true" size={15} />
           </Link>
         </div>

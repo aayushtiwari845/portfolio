@@ -43,10 +43,10 @@ export function CommandPalette({ defaultOpen = false }: CommandPaletteProps) {
 
   const actions = useMemo<Action[]>(
     () => [
-      { label: "Selected work", value: "selected work projects", group: "Navigate", icon: BriefcaseBusiness, href: "/#work" },
-      { label: "Experience", value: "experience internships", group: "Navigate", icon: UserRound, href: "/#experience" },
-      { label: "Capabilities", value: "capabilities technologies skills", group: "Navigate", icon: GraduationCap, href: "/#capabilities" },
-      { label: "Background", value: "background about education", group: "Navigate", icon: UserRound, href: "/#background" },
+      { label: "Selected work", value: "selected work projects", group: "Navigate", icon: BriefcaseBusiness, href: "/portfolio#work" },
+      { label: "Experience", value: "experience internships", group: "Navigate", icon: UserRound, href: "/portfolio#experience" },
+      { label: "Capabilities", value: "capabilities technologies skills", group: "Navigate", icon: GraduationCap, href: "/portfolio#capabilities" },
+      { label: "Background", value: "background about education", group: "Navigate", icon: UserRound, href: "/portfolio#background" },
       { label: "View résumé", value: "resume cv", group: "Navigate", icon: FileText, href: "/resume" },
       ...projects.map((project) => ({
         label: project.title,

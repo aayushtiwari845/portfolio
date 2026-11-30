@@ -17,6 +17,7 @@ export function SiteFooter() {
         <div className="footer-links">
           <ExternalLink href={portfolio.links.github}>GitHub</ExternalLink>
           <ExternalLink href={portfolio.links.linkedin}>LinkedIn</ExternalLink>
+          <a href="/legacy">Legacy Orrery ↗</a>
           <a href={portfolio.links.email}>Email</a>
         </div>
       </div>

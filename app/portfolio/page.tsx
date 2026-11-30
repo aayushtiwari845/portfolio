@@ -1,14 +1,15 @@
-import { OrreryStage } from "@/components/orrery/orrery-stage";
-import { DocumentBackdrop } from "@/components/visuals/document-backdrop";
+import { ConstructionSwarm } from "@/components/visuals/construction-swarm";
+import { DocumentHero } from "@/components/sections/document-hero";
 import {
   BackgroundSection,
   CapabilitiesSection,
   ContactSection,
   ExperienceSection,
-  TitleBlock,
   WorkSection,
 } from "@/components/sections/home-sections";
 import { portfolio, projects } from "@/data/portfolio";
+
+export const metadata = { alternates: { canonical: "/portfolio" } };
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -45,10 +46,9 @@ const personJsonLd = {
 export default function Home() {
   return (
     <>
-      <DocumentBackdrop />
-      <OrreryStage />
+      <ConstructionSwarm />
       <main className="page-shell home-document" id="main-content">
-        <TitleBlock />
+        <DocumentHero />
         <ExperienceSection />
         <WorkSection />
         <CapabilitiesSection />

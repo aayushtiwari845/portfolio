@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import { RolecallVisual } from "./RolecallVisual";
 import { CivicLensVisual } from "./CivicLensVisual";
 import { ConclaveVisual } from "./ConclaveVisual";
 import { FraudPipelineVisual } from "./FraudPipelineVisual";
@@ -13,6 +14,7 @@ export const projectArchitectureVisuals = {
   fraud: FraudPipelineVisual,
   civiclens: CivicLensVisual,
   ipo: IpoAnalyticsVisual,
+  rolecall: RolecallVisual,
 } satisfies Record<ProjectVisualKind, ComponentType<ProjectVisualProps>>;
 
 export interface ProjectArchitectureVisualProps extends ProjectVisualProps {

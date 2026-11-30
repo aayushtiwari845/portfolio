@@ -14,12 +14,12 @@ import {
 const scene = buildScene();
 
 describe("bodies", () => {
-  it("has exactly one star, three roles and five projects", () => {
+  it("has exactly one star, three roles and six projects", () => {
     const count = (kind: string) => scene.bodies.filter((body) => body.kind === kind).length;
 
     expect(count("star")).toBe(1);
     expect(count("role")).toBe(3);
-    expect(count("project")).toBe(5);
+    expect(count("project")).toBe(6);
   });
 
   it("caps moons at six and takes them from the head of the real stack", () => {
@@ -137,6 +137,7 @@ describe("bodies", () => {
       "real-time-fraud-detection": "rocky",
       civiclens: "wireframe",
       "indian-ipo-analytics": "icy",
+      rolecall: "banded",
     };
 
     projectBodies.forEach((body) => {
@@ -169,7 +170,7 @@ describe("role planets", () => {
   });
 
   it("keeps the total moon count low enough to stay legible", () => {
-    // Three roles and five projects, every stack entry a moon. If this ever
+    // Three roles and six projects, every stack entry a moon. If this ever
     // climbs far past this the scene stops reading as a system.
     const moons = scene.bodies.filter((body) => body.kind === "moon");
     expect(moons.length).toBeLessThan(120);
@@ -262,8 +263,8 @@ describe("moon orbits", () => {
 
 describe("targets", () => {
   it("caps focusable targets at the nine that carry content", () => {
-    // The star, three roles and five projects. Deliberately not the ~90 moons.
-    expect(scene.targets).toHaveLength(9);
+    // The star, three roles and six projects. Deliberately not the ~90 moons.
+    expect(scene.targets).toHaveLength(10);
 
     // The scene carries ~70 moons; none of them may become a tab stop.
     const moonIds = new Set(
@@ -365,8 +366,8 @@ describe("scene options", () => {
     expect(compact.bodies.some((body) => body.kind === "moon")).toBe(false);
   });
 
-  it("keeps all nine targets on compact screens", () => {
-    expect(buildScene(COMPACT_SCENE).targets).toHaveLength(9);
+  it("keeps all ten targets on compact screens", () => {
+    expect(buildScene(COMPACT_SCENE).targets).toHaveLength(10);
   });
 
   it("carries the figure caption into the scene", () => {

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { ModeToggle } from "@/components/orrery/mode-toggle";
+import { MumbaiClock } from "./mumbai-clock";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { SectionLink } from "./section-link";
 
@@ -21,6 +21,13 @@ export interface SiteHeaderProps {
   readonly githubHref: string;
   readonly linkedinHref: string;
 }
+
+const canvasNavigation = [
+  { label: "Work", href: "/#projects" },
+  { label: "Experience", href: "/#internships" },
+  { label: "Contact", href: "/#reach-me" },
+  { label: "Résumé", href: "/resume" },
+] as const;
 
 const DeferredCommandPalette = dynamic(
   () => import("./command-palette").then((module) => module.CommandPalette),
@@ -70,7 +77,7 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const sectionLinks = useMemo(
-    () => navigation.filter((item) => item.href.startsWith("/#")),
+    () => navigation.filter((item) => item.href.startsWith("/portfolio#")),
     [navigation],
   );
   const [scrolled, setScrolled] = useState(false);
@@ -88,7 +95,7 @@ export function SiteHeader({
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/portfolio") return;
     const sections = sectionLinks
       .map((item) => document.getElementById(item.href.split("#")[1]))
       .filter((section): section is HTMLElement => Boolean(section));
@@ -158,8 +165,8 @@ export function SiteHeader({
   }, [commandRequested]);
 
   const currentFor = (href: string) => {
-    if (href.startsWith("/#")) {
-      return pathname === "/" && activeSection === href.split("#")[1]
+    if (href.startsWith("/portfolio#")) {
+      return pathname === "/portfolio" && activeSection === href.split("#")[1]
         ? ("location" as const)
         : undefined;
     }
@@ -177,14 +184,16 @@ export function SiteHeader({
         </Link>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {sectionLinks.map((item) => {
-            const current = currentFor(item.href);
+          {canvasNavigation.slice(0, 3).map(item => {
+            const section = sectionLinks.find(entry => entry.label === item.label);
+            if (pathname !== "/portfolio" || !section) return <a className="nav-link" key={item.href} href={item.href}>{item.label}</a>;
+            const current = currentFor(section.href);
             return (
               <SectionLink
                 aria-current={current}
                 className="nav-link"
                 data-active={current === "location"}
-                href={item.href}
+                href={section.href}
                 key={item.href}
               >
                 {item.label}
@@ -194,8 +203,7 @@ export function SiteHeader({
         </nav>
 
         <div className="header-actions">
-          {/* There is no orrery outside the home page, so no switch is offered. */}
-          {pathname === "/" ? <ModeToggle className="mode-toggle--header" /> : null}
+          <span className="studio-clock">Mumbai <MumbaiClock /></span>
           <ThemeToggle className="theme-toggle--header" />
           {commandRequested ? (
             <DeferredCommandPalette defaultOpen />
@@ -230,7 +238,7 @@ export function SiteHeader({
               activeSection={activeSection}
               githubHref={githubHref}
               linkedinHref={linkedinHref}
-              navigation={navigation}
+              navigation={pathname === "/portfolio" ? navigation : canvasNavigation}
               onOpenChange={setMenuOpen}
               open={menuOpen}
               pathname={pathname}

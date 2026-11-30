@@ -34,8 +34,8 @@ export function MobileMenu({
   const pendingSectionFocus = useRef<string | null>(null);
 
   const currentFor = (href: string) => {
-    if (href.startsWith("/#")) {
-      return pathname === "/" && activeSection === href.split("#")[1]
+    if (href.startsWith("/portfolio#")) {
+      return pathname === "/portfolio" && activeSection === href.split("#")[1]
         ? ("location" as const)
         : undefined;
     }
@@ -44,7 +44,7 @@ export function MobileMenu({
   };
 
   const prepareNavigation = (href: string) => {
-    if (pathname === "/" && href.startsWith("/#")) {
+    if (pathname === "/portfolio" && href.startsWith("/portfolio#")) {
       pendingSectionFocus.current = href.split("#")[1];
     }
     onOpenChange(false);
@@ -118,7 +118,7 @@ export function MobileMenu({
           <nav aria-label="Mobile navigation" className="mobile-nav">
             {navigation.map((item, index) => (
               <Dialog.Close asChild key={item.href}>
-                <Link
+                {item.href.startsWith("/#") ? <a href={item.href} onClick={() => prepareNavigation(item.href)} ref={index === 0 ? firstLinkRef : undefined}>{item.label}</a> : <Link
                   aria-current={currentFor(item.href)}
                   href={item.href}
                   onClick={() => prepareNavigation(item.href)}
@@ -128,7 +128,7 @@ export function MobileMenu({
                   <span className="technical-label">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                </Link>
+                </Link>}
               </Dialog.Close>
             ))}
             <a href={githubHref} rel="noreferrer" target="_blank">

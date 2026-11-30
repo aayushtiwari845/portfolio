@@ -10,7 +10,7 @@ import type { MouseEvent, ReactNode } from "react";
  * Two problems this works around, both of which made in-page navigation
  * unreliable:
  *
- * 1. A Next `<Link href="/#id">` clicked while already on `/` performs a soft
+ * 1. A Next `<Link href="/portfolio#id">` clicked while already on `/` performs a soft
  *    navigation to the same route. The hash is dropped and nothing scrolls, so
  *    the header's section links did nothing on the home page.
  * 2. Both display faces load with `font-display: swap`. When Archivo swaps in
@@ -80,7 +80,7 @@ export function SectionLink({
   const id = href.includes("#") ? href.split("#")[1] : "";
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!id || pathname !== "/") return;
+    if (!id || pathname !== "/portfolio") return;
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 

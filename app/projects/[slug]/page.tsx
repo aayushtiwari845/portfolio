@@ -5,11 +5,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Reveal } from "@/components/motion/reveal";
-import { OrreryBackdrop } from "@/components/orrery/orrery-backdrop";
+import { ConstructionSwarm } from "@/components/visuals/construction-swarm";
 import { ExternalLink } from "@/components/ui/external-link";
 import { ProjectVisual } from "@/components/work/project-visual";
-import { portfolio } from "@/data/portfolio";
-import { getNextProject, getProject, getProjectStaticParams } from "@/lib/portfolio";
+import { homepageProjectSlugs, portfolio } from "@/data/portfolio";
+import { getProject, getProjectStaticParams } from "@/lib/portfolio";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -68,7 +68,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const nextProject = getNextProject(project.slug);
+  const nextSlug = homepageProjectSlugs[(homepageProjectSlugs.indexOf(project.slug) + 1) % homepageProjectSlugs.length];
+  const nextProject = getProject(nextSlug);
   const groupedTechnology = technologyGroups(project.stack);
   const isCollaborative = project.slug === "real-time-fraud-detection";
 
@@ -100,58 +101,37 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <OrreryBackdrop slug={project.slug} />
-      <main className="case-shell" id="main-content">
-        <div className="case-titleblock">
-          <Link className="case-breadcrumb" href="/#work">
-            <ArrowLeft aria-hidden="true" size={13} /> §2 Selected work
-          </Link>
-
-          <div className="titleblock-grid">
-            <Reveal>
+      <ConstructionSwarm key={project.slug} />
+      <main className="case-shell studio-case" data-project={project.visualKind} id="main-content">
+        <header className="case-masthead">
+          <div className="case-indexbar">
+            <a className="case-breadcrumb" href={`/#project-${project.slug}`}>
+              <ArrowLeft aria-hidden="true" size={14} /> Back to work
+            </a>
+            <span>{project.domain}</span>
+          </div>
+          <div className="case-cover">
+            <div className="case-introduction">
               <h1 className="case-title">{project.title}</h1>
               <p className="case-subtitle">{project.subtitle}</p>
-            </Reveal>
-
-            <Reveal delay={0.06}>
-              <dl className="titleblock-meta">
-                <div className="meta-row">
-                  <dt>Status</dt>
-                  <dd>{project.status}</dd>
-                </div>
-                <div className="meta-row">
-                  <dt>Role</dt>
-                  <dd>{project.role}</dd>
-                </div>
-                <div className="meta-row">
-                  <dt>Domain</dt>
-                  <dd>{project.domain}</dd>
-                </div>
-                <div className="meta-row">
-                  <dt>Source</dt>
-                  <dd>
-                    <ExternalLink className="link" href={project.repository}>Repository</ExternalLink>
-                    {project.demoUrl ? (
-                      <> · <ExternalLink className="link" href={project.demoUrl}>Live demo</ExternalLink></>
-                    ) : null}
-                  </dd>
-                </div>
-              </dl>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.08}>
-            <figure className="figure">
-              <div className="figure-frame">
-                <ProjectVisual kind={project.visualKind} labelled />
+              <div className="case-actions">
+                {project.demoUrl && <ExternalLink href={project.demoUrl}>Open live project</ExternalLink>}
+                <ExternalLink href={project.repository}>View source</ExternalLink>
               </div>
-              <figcaption className="figure-caption">
-                <b>Figure 1</b>
-                {project.figureCaption}
-              </figcaption>
+            </div>
+            <figure className="case-artwork">
+              <div className="case-artboard" data-assemble><ProjectVisual kind={project.visualKind} labelled /></div>
+              <figcaption>{project.figureCaption}</figcaption>
             </figure>
-          </Reveal>
-        </div>
+          </div>
+          <dl className="case-facts">
+            <div><dt>My role</dt><dd>{project.role}</dd></div>
+            <div><dt>Project status</dt><dd>{project.status}</dd></div>
+          </dl>
+          <nav className="case-index" aria-label="Case study sections">
+            {order.map(id => <a key={id} href={`#${id}`}>{id}</a>)}
+          </nav>
+        </header>
 
         <section aria-labelledby="brief-heading" className="doc-section" id="brief">
           <div className="doc-rail">
@@ -248,6 +228,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </ul>
             </Reveal>
 
+            {project.evaluationUrl && <p className="work-links"><ExternalLink href={project.evaluationUrl}>Explore the public ranking evaluation</ExternalLink></p>}
+
             {project.artifact ? (
               <Reveal as="div" className="doc-block" delay={0.05}>
                 <figure className="figure">
@@ -288,7 +270,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </Reveal>
               <Reveal as="div" className="doc-block evidence-grid">
                 {project.metrics.map((metric) => (
-                  <div className="evidence" key={`${metric.value}-${metric.label}`}>
+                  <div className="evidence" data-assemble={metric === project.metrics[0] ? "" : undefined} key={`${metric.value}-${metric.label}`}>
                     <p className="evidence-value">{metric.value}</p>
                     <div>
                       <p className="evidence-label">{metric.label}</p>
@@ -344,7 +326,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {nextProject ? (
           <Link className="next-doc" href={`/projects/${nextProject.slug}`}>
-            <span className="next-doc-label">Next document</span>
+            <span className="next-doc-label">Next project</span>
             <span className="next-doc-title">{nextProject.title}</span>
           </Link>
         ) : null}

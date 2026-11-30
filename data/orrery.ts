@@ -63,6 +63,7 @@ const BELT_SPACING = 2.7;
  * faster or better-evidenced than another. See the file header.
  */
 const projectProminence: Record<ProjectSlug, number> = {
+  rolecall: 0.95,
   tracepilot: 1,
   "real-time-fraud-detection": 0.92,
   conclave: 0.86,
@@ -120,6 +121,7 @@ export interface PlanetAppearance {
 }
 
 export const planetAppearance: Record<ProjectSlug, PlanetAppearance> = {
+  rolecall: { domain: "Search / Recommender Systems", observation: "#ffae68", schematic: "#a15218", surface: "banded", ringed: false },
   tracepilot: {
     domain: "Observability / Distributed Systems",
     observation: "#35d6d0",
