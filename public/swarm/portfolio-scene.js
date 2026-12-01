@@ -81,6 +81,7 @@ group(["pc-name", "pc-price", "pc-per", "pc-desc", "pc-f1", "pc-f2", "pc-f3", "p
 slot("x-title", "Let’s work\ntogether.");
 slot("x-lead", "I’m based in Mumbai and open to 2027 new-grad software engineering roles.");
 slot("x-btn-t", "Email Aayush", email);
+slot("linkedin-btn-t", "LinkedIn", linkedin);
 slot("x-note", "Prefer a plain reading view? The full portfolio includes project decisions, evaluation notes and source links.", documentView);
 slot("f-brand", "Aayush Tiwari", documentView);
 slot("f-copy", "© 2026 Aayush Tiwari");

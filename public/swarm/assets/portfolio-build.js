@@ -814,6 +814,14 @@ function createScene(e) {
     w: 184,
     align: "center",
     deps: ["r:x-btn"]
+  }), rect("linkedin-btn", Z + 196, 3596, 156, 48, {
+    r: 8,
+    fill: O.card,
+    stroke: O.line
+  }), textLayer("linkedin-btn-t", Z + 196, 3609, "", R.btnDark, {
+    w: 156,
+    align: "center",
+    deps: ["r:linkedin-btn"]
   }), textLayer("x-count", 840, 3352, "", lt(13, O.accent, 500), {
     w: 320,
     snap: "g-cta-r",

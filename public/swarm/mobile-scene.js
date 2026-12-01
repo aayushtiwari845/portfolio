@@ -88,6 +88,7 @@ export function mobileScene({ navX, text, rect, path, guide, duplicate, styles, 
   words("x-title", margin, 4561, intro, { w: width, grow: true });
   words("x-lead", margin, 4670, copy, { w: width });
   button("x-btn", "x-btn-t", margin, 4754, 180);
+  button("linkedin-btn", "linkedin-btn-t", margin + 192, 4754, 150, false);
   text("x-count", margin, 4836, "", label, { w: width, dyn: () => count() + " cursors have worked on this page." });
   line("footer-rule", 4896);
   for (let i = 0; i < 3; i++) {
