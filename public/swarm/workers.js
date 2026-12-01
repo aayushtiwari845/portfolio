@@ -1,6 +1,8 @@
+export const workerLimit = width => width < 760 ? 9 : 40;
+
 // Workers exist only while they own a task in the construction sequence.
 export function advanceWorkers(engine, ready, delta) {
-  const limit = engine.vp.vw < 760 ? 9 : 40;
+  const limit = workerLimit(engine.vp.vw);
   const workers = engine.cursors;
   for (const worker of workers) {
     worker.press = Math.max(0, worker.press - delta * 6);
@@ -16,7 +18,6 @@ export function advanceWorkers(engine, ready, delta) {
     ready.splice(ready.indexOf(task), 1);
     task.state = "active";
     worker.task = task;
-    worker.worked = true;
     worker.sticky = engine.isSticky(task);
     if (worker.sticky) worker.y -= engine.stick;
     worker.gen = engine.run(worker, task);
@@ -27,10 +28,7 @@ export function advanceWorkers(engine, ready, delta) {
     const worker = workers[index];
     if (worker.task) continue;
     if (ready.length && workers.length <= limit) assign(worker);
-    else {
-      engine.retiredWorkers++;
-      workers.splice(index, 1);
-    }
+    else workers.splice(index, 1);
   }
   engine.spawnCooldown -= delta;
   if (!ready.length || workers.length >= limit || engine.spawnCooldown > 0) return;

@@ -2,7 +2,7 @@
 import { Je as React, x, Tc as createRoot } from "./react-runtime.js";
 import { layerText, layerHref, chapterStarts } from "../portfolio-scene.js";
 import { mobileScene, mobileChapters } from "../mobile-scene.js";
-import { advanceWorkers, runCanvas, toolPosition } from "../workers.js";
+import { advanceWorkers, runCanvas, toolPosition, workerLimit } from "../workers.js";
 const op = {
     arrow: [5, 3.5],
     dup: [5, 3.5],
@@ -283,7 +283,8 @@ function navigationPositions(width) {
   return positions;
 }
 
-function createScene(e) {
+function createScene() {
+  const workerCaption = `Up to ${workerLimit(artboardWidth)} cursors build this page at once.`;
   const elements = [],
     tasks = [],
     groups = [],
@@ -455,7 +456,7 @@ function createScene(e) {
     elements: elements,
     tasks: tasks,
     groups: groups,
-    count: e
+    workerCaption
   });
   function section(S, C, z, $ = !1) {
     i = [];
@@ -822,10 +823,9 @@ function createScene(e) {
     w: 156,
     align: "center",
     deps: ["r:linkedin-btn"]
-  }), textLayer("x-count", 840, 3352, "", lt(13, O.accent, 500), {
+  }), textLayer("x-count", 840, 3352, workerCaption, lt(13, O.accent, 500), {
     w: 320,
-    snap: "g-cta-r",
-    dyn: () => `${e()} cursors have worked on this page.`
+    snap: "g-cta-r"
   }), textLayer("x-note", 840, 3414, "", R.body, {
     w: 320,
     snap: "g-cta-r"
@@ -870,8 +870,8 @@ class BuildEngine {
       want: 0,
       t: 0,
       lastNeed: -10
-    }, this.lastScroll = 0, this.nextId = 0, this.spawnCooldown = 0, this.mouse = null, this.guideDeps = new Map(), this.retiredWorkers = 0;
-    const t = createScene(() => this.cursors.filter(n => n.worked).length + this.retiredWorkers);
+    }, this.lastScroll = 0, this.nextId = 0, this.spawnCooldown = 0, this.mouse = null, this.guideDeps = new Map();
+    const t = createScene();
     this.height = t.height;
     for (const n of t.els) this.els.set(n.id, n), this.list.push(n);
     for (const n of t.tasks) {
@@ -909,7 +909,6 @@ class BuildEngine {
       task: null,
       gen: null,
       ov: null,
-      worked: false,
       sticky: false,
       angle: 0
     };

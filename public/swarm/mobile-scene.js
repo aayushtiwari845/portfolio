@@ -4,7 +4,7 @@ import { layerText } from "./portfolio-scene.js";
 // Coordinates are in a 390-unit artboard so the pointer tips and text stay aligned.
 export const mobileChapters = { "#internships": 690, "#projects": 1730, "#reach-me": 4526 };
 
-export function mobileScene({ navX, text, rect, path, guide, duplicate, styles, elements, tasks, groups, count }) {
+export function mobileScene({ navX, text, rect, path, guide, duplicate, styles, elements, tasks, groups, workerCaption }) {
   const margin = 24, width = 342;
   const heading = { ...styles.h2, size: 34 };
   const intro = { ...styles.h1, size: 38 };
@@ -89,7 +89,7 @@ export function mobileScene({ navX, text, rect, path, guide, duplicate, styles, 
   words("x-lead", margin, 4670, copy, { w: width });
   button("x-btn", "x-btn-t", margin, 4754, 180);
   button("linkedin-btn", "linkedin-btn-t", margin + 192, 4754, 150, false);
-  text("x-count", margin, 4836, "", label, { w: width, dyn: () => count() + " cursors have worked on this page." });
+  text("x-count", margin, 4836, workerCaption, label, { w: width });
   line("footer-rule", 4896);
   for (let i = 0; i < 3; i++) {
     const suffix = i ? "~" + i : "", x = margin + i * 120;
