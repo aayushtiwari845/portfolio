@@ -23,8 +23,8 @@ export interface SiteHeaderProps {
 }
 
 const canvasNavigation = [
-  { label: "Work", href: "/#projects" },
   { label: "Experience", href: "/#internships" },
+  { label: "Projects", href: "/#projects" },
   { label: "Contact", href: "/#reach-me" },
   { label: "Résumé", href: "/resume" },
 ] as const;

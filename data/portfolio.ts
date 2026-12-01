@@ -1,3 +1,5 @@
+import projectDescriptors from "@/public/swarm/project-descriptors.json";
+
 export type VisualKind =
   | "conclave"
   | "tracepilot"
@@ -188,7 +190,7 @@ export const portfolio = {
   },
   navigation: [
     { label: "Experience", href: "/portfolio#experience" },
-    { label: "Work", href: "/portfolio#work" },
+    { label: "Projects", href: "/portfolio#work" },
     { label: "Capabilities", href: "/portfolio#capabilities" },
     { label: "Background", href: "/portfolio#background" },
     { label: "Contact", href: "/portfolio#contact" },
@@ -361,7 +363,7 @@ export const portfolio = {
       slug: "conclave",
       index: "01",
       title: "CONCLAVE",
-      subtitle: "Multi-Agent LLM Decision System",
+      subtitle: projectDescriptors["conclave"],
       summary:
         "A research system that compares four specialised AI agents with simpler rules for ranking Indian mutual funds. Includes reproducible evaluation and an inspection dashboard.",
       repository: "https://github.com/aayushtiwari845/Consensus-AI",
@@ -514,7 +516,7 @@ export const portfolio = {
       slug: "tracepilot",
       index: "02",
       title: "TracePilot",
-      subtitle: "Evidence-grounded incident investigation for distributed systems",
+      subtitle: projectDescriptors["tracepilot"],
       summary:
         "A local incident-investigation platform that brings metrics, logs, traces, service topology, and changes together to explain likely causes with supporting evidence.",
       repository: "https://github.com/aayushtiwari845/TracePilot",
@@ -650,7 +652,7 @@ export const portfolio = {
       slug: "real-time-fraud-detection",
       index: "03",
       title: "Real-Time Fraud Detection Pipeline",
-      subtitle: "Streaming inference under severe class imbalance",
+      subtitle: projectDescriptors["real-time-fraud-detection"],
       summary:
         "An academic collaboration using Kafka and Spark to score transaction streams. A simulated local benchmark tests whether fewer features can reduce inference cost.",
       repository: "https://github.com/aditya-ravi11/realtime-fraud-detection-qiea",
@@ -801,7 +803,7 @@ export const portfolio = {
       slug: "civiclens",
       index: "04",
       title: "CivicLens",
-      subtitle: "Civic issue archive and public dashboard",
+      subtitle: projectDescriptors["civiclens"],
       summary:
         "A Supabase-to-Storacha archival utility with a static public dashboard for filtering and inspecting civic issue records.",
       repository: "https://github.com/aayushtiwari845/Civic-Issues-Dashboard",
@@ -910,7 +912,7 @@ export const portfolio = {
       slug: "indian-ipo-analytics",
       index: "05",
       title: "Indian IPO Analytics",
-      subtitle: "NSE/BSE market data analysis and risk clustering",
+      subtitle: projectDescriptors["indian-ipo-analytics"],
       summary:
         "A notebook and local dashboard exploring 63 Indian IPOs from 2019–2024, with return analysis, regression, and risk clustering.",
       repository: "https://github.com/aayushtiwari845/IPO-Analytics",
@@ -1056,7 +1058,7 @@ export const portfolio = {
       slug: "rolecall",
       index: "06",
       title: "Rolecall",
-      subtitle: "Explainable job search for students and new graduates in India",
+      subtitle: projectDescriptors["rolecall"],
       summary: "Rolecall turns company job boards into a searchable index for early-career applicants. Each résumé match shows which skills line up, whether the location works and where the experience requirement is a stretch.",
       repository: "https://github.com/aayushtiwari845/rolecall",
       demoUrl: "https://rolecall-gamma.vercel.app/",

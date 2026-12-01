@@ -146,7 +146,7 @@ describe("portfolio data", () => {
     expect(portfolio.identity.introduction).not.toMatch(/\d/);
     expect(portfolio.navigation.slice(0, 2).map(({ label }) => label)).toEqual([
       "Experience",
-      "Work",
+      "Projects",
     ]);
   });
 

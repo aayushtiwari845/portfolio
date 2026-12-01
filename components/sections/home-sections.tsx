@@ -245,6 +245,7 @@ export function WorkSection() {
                   <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                 </h3>
                 <div className="reflist-desc">
+                  <p className="work-sub">{project.subtitle}</p>
                   <p>{project.summary}</p>
                   <p className="reflist-boundary">{homepageProjectEvidence[project.slug].statement}</p>
                 </div>

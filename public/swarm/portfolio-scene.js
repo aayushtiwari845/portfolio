@@ -1,3 +1,5 @@
+import projectDescriptors from "./project-descriptors.json" with { type: "json" };
+
 const documentView = "/portfolio";
 const email = "mailto:aayushkumar345@gmail.com";
 const github = "https://github.com/aayushtiwari845";
@@ -22,35 +24,39 @@ function group(ids, rows) {
 
 slot("brand", "Aayush Tiwari", "/");
 group(["nav0"], [
-  [["Work", "/#projects"]], [["Experience", "/#internships"]],
+  [["Experience", "/#internships"]], [["Projects", "/#projects"]],
   [["Résumé", "/resume"]], [["Contact", "/#reach-me"]],
 ]);
 slot("nav-btn-t", "Email me", email);
 slot("h-title", "Backend systems.\nApplied AI.");
 slot("h-lead", "I’m Aayush Tiwari, a software engineer in Mumbai. I build the services and data pipelines behind search, recommendations and AI products.");
-slot("h-btn1-t", "Explore my work", "/#projects");
+slot("h-btn1-t", "View experience", "/#internships");
 slot("h-btn2-t", "Read my résumé", "/resume");
-slot("g-disp-t", "portfolio.projects()");
-slot("g-disp-s", "Select a project to read the case study");
+slot("g-disp-t", "portfolio.experience()");
+slot("g-disp-s", "Three internships across software and data");
 
 const projects = [
-  ["Rolecall", "rolecall", "Job search for Indian graduates. Each match explains which skills fit and where an opening asks for more experience."],
-  ["TracePilot", "tracepilot", "Replays distributed-system incidents so an engineer can follow an investigation back to its traces."],
+  ["Rolecall", "rolecall", "Shows graduates which skills match an opening and where it asks for more experience."],
+  ["TracePilot", "tracepilot", "Links likely causes to the logs, metrics and traces from each incident."],
   ["CONCLAVE", "conclave", "Compares decisions from multiple language models against a deterministic baseline."],
   ["Fraud detection", "real-time-fraud-detection", "Tests how a compact set of features performs when fraudulent transactions are rare."],
   ["CivicLens", "civiclens", "Archives civic issues and makes the records explorable in a public dashboard."],
   ["Indian IPO Analytics", "indian-ipo-analytics", "Examines NSE and BSE listings and groups offerings by risk using public market data."],
 ];
-const domains = ["Hybrid search", "Incident replay", "Model evaluation", "Streaming inference"];
-group(["w0-n", "w0-s"], projects.slice(0, 4).map(([title, slug], index) => [
-  [title, project(slug)], domains[index],
-]));
-slot("g-stat", "6 case studies · implementation and evaluation");
+group(["w0-n", "w0-s"], [
+  [["Barclays", "/portfolio#barclays-technology-developer"], "Technology intern"],
+  [["Makeflow", "/portfolio#makeflow-backend-developer"], "Backend intern"],
+  [["Segmentriq", "/portfolio#segmentriq-data-analytics"], "Analytics intern"],
+  [["Projects ↗", "/#projects"], "Six case studies"],
+]);
+slot("g-stat", "Internships · 2024–2026");
 slot("l-label", "Tools I build with");
 group(["logo0"], ["Python", "FastAPI", "PostgreSQL", "Next.js", "pgvector"].map(name => [name]));
 slot("f-title", "Selected engineering\nprojects.");
 slot("f-lead", "Open a case study for the problem, the implementation and what the evaluation showed.");
-group(["fc-title", "fc-body"], projects.map(([title, slug, summary]) => [[title, project(slug)], summary]));
+group(["fc-title", "fc-type", "fc-body"], projects.map(([title, slug, summary]) => [
+  [title, project(slug)], projectDescriptors[slug], summary,
+]));
 slot("c-title", "Inside Rolecall.");
 slot("c-body", "A job can mention the right tools and still ask for three years of experience. Rolecall reads both signals and shows applicants why each opening appeared.");
 slot("c-link", "Read the Rolecall case study ↗", rolecall);
@@ -67,7 +73,6 @@ group(["ps-t", "ps-b"], [
 ]);
 slot("$-title", "Engineering\nexperience.");
 slot("$-lead", "Three internships spanning screening infrastructure, conversational software and analytics.");
-const experienceLink = documentView + "#experience";
 group(["pc-name", "pc-price", "pc-per", "pc-desc", "pc-f1", "pc-f2", "pc-f3", "pc-btn-t"], [
   ["Technology developer intern", "Barclays", "Jun – Aug 2026", "Built processing and monitoring tools for a sanctions-screening platform.", "Python and FastAPI", "Run isolation and access control", "Operational dashboards", ["Read experience", documentView + "#barclays-technology-developer"]],
   ["Backend developer intern", "Makeflow", "Sep – Nov 2025", "Refactored the backend for a conversational counselling product.", "Node.js and REST APIs", "Session state and routing", "Returning-user workflows", ["Read experience", documentView + "#makeflow-backend-developer"]],
@@ -80,7 +85,7 @@ slot("x-note", "Prefer a plain reading view? The full portfolio includes project
 slot("f-brand", "Aayush Tiwari", documentView);
 slot("f-copy", "© 2026 Aayush Tiwari");
 group(["fc-h", "fc-1", "fc-2", "fc-3"], [
-  ["Portfolio", ["Selected work", "/#projects"], ["Experience", experienceLink], ["Résumé", "/resume"]],
+  ["Portfolio", ["Experience", "/#internships"], ["Projects", "/#projects"], ["Résumé", "/resume"]],
   ["Rolecall", ["Case study", rolecall], ["Live app", "https://rolecall-gamma.vercel.app/"], ["Source", github + "/rolecall"]],
   ["Contact", ["Email", email], ["GitHub", github], ["LinkedIn", linkedin]],
 ]);
@@ -88,4 +93,4 @@ group(["fc-h", "fc-1", "fc-2", "fc-3"], [
 export function layerText(id, fallback) { return slots.get(id)?.text ?? fallback; }
 export function layerHref(id) { return slots.get(id)?.href; }
 
-export const chapterStarts = { "#projects": 772, "#internships": 2640, "#reach-me": 3280 };
+export const chapterStarts = { "#internships": 772, "#projects": 1412, "#reach-me": 3280 };

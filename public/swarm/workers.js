@@ -149,13 +149,14 @@ export function runCanvas(engine, designWidth, repaint) {
     repaint();
     wake();
   }
+  function fontsChanged() { engine.refreshNavigation(designWidth); repaint(); }
   function scroll() { engine.setScroll(scrollY); wake(); }
   function pointerMove(event) { nudgeWorkers(engine, event); }
   function pointerLeave() { engine.mouse = null; }
   const listeners = [
     [window, "hashchange", chapterChanged], [window, "resize", resize], [window, "scroll", scroll], [window, "canvasplayback", wake],
     [window, "pointermove", pointerMove], [document.documentElement, "pointerleave", pointerLeave],
-    [document, "visibilitychange", wake],
+    [document, "visibilitychange", wake], [document.fonts, "loadingdone", fontsChanged],
   ];
   for (const [target, event, fn] of listeners) target.addEventListener(event, fn, { passive: true });
   engine.start();

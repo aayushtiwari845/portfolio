@@ -23,6 +23,7 @@ import { portfolio, projects } from "@/data/portfolio";
 type Action = {
   label: string;
   value: string;
+  description?: string;
   group: "Navigate" | "Projects" | "Connect";
   icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
   href?: string;
@@ -43,13 +44,14 @@ export function CommandPalette({ defaultOpen = false }: CommandPaletteProps) {
 
   const actions = useMemo<Action[]>(
     () => [
-      { label: "Selected work", value: "selected work projects", group: "Navigate", icon: BriefcaseBusiness, href: "/portfolio#work" },
       { label: "Experience", value: "experience internships", group: "Navigate", icon: UserRound, href: "/portfolio#experience" },
+      { label: "Selected projects", value: "selected work projects", group: "Navigate", icon: BriefcaseBusiness, href: "/portfolio#work" },
       { label: "Capabilities", value: "capabilities technologies skills", group: "Navigate", icon: GraduationCap, href: "/portfolio#capabilities" },
       { label: "Background", value: "background about education", group: "Navigate", icon: UserRound, href: "/portfolio#background" },
       { label: "View résumé", value: "resume cv", group: "Navigate", icon: FileText, href: "/resume" },
       ...projects.map((project) => ({
         label: project.title,
+        description: project.subtitle,
         value: `${project.title} ${project.subtitle} ${project.domain}`,
         group: "Projects" as const,
         icon: BriefcaseBusiness,
@@ -141,7 +143,7 @@ export function CommandPalette({ defaultOpen = false }: CommandPaletteProps) {
                         value={action.value}
                       >
                         <Icon aria-hidden={true} size={15} />
-                        <span>{action.label}</span>
+                        <span>{action.label}{action.description && <small className="project-descriptor">{action.description}</small>}</span>
                         <span className="command-shortcut">
                           {action.shortcut ?? (action.external ? <ArrowUpRight aria-hidden="true" size={13} /> : "↵")}
                         </span>

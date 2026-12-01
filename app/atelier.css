@@ -118,3 +118,6 @@ html[data-view="orrery"] .legacy-fallback { display:none; }
   .resume-page .company-mark { display:none; }
   .resume-page .case-shell { width:100%; margin:0; padding:0; box-shadow:none; border:0; }
 }
+
+.project-descriptor { display:block; margin-top:.2em; color:var(--ink-3); font:400 .85rem/1.45 var(--font-body); }
+.resume-project-type { font-weight:600; }

@@ -327,7 +327,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {nextProject ? (
           <Link className="next-doc" href={`/projects/${nextProject.slug}`}>
             <span className="next-doc-label">Next project</span>
-            <span className="next-doc-title">{nextProject.title}</span>
+            <span><span className="next-doc-title">{nextProject.title}</span>
+              <span className="project-descriptor">{nextProject.subtitle}</span></span>
           </Link>
         ) : null}
       </main>

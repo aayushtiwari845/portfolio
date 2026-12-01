@@ -72,6 +72,7 @@ export default function ResumePage() {
                   <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
                   <ExternalLink href={project.repository}>Repository</ExternalLink>
                 </div>
+                <p className="resume-project-type">{project.subtitle}</p>
                 <p>{project.summary}</p>
                 <p className="technical-label">
                   {project.stack.slice(0, 5).join(" / ")}
@@ -82,13 +83,11 @@ export default function ResumePage() {
               <div className="resume-entry-head">
                 <h3>Additional projects</h3>
               </div>
-              <p>
-                {additionalProjects.map((project, index) => (
-                  <span key={project.slug}>
-                    {index > 0 ? " · " : ""}<Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                  </span>
+              <ul className="resume-additional-projects">
+                {additionalProjects.map(project => (
+                  <li key={project.slug}><Link href={`/projects/${project.slug}`}>{project.title}</Link> — {project.subtitle}</li>
                 ))}
-              </p>
+              </ul>
             </div>
           </div>
         </section>

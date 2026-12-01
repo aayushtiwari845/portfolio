@@ -260,6 +260,29 @@ const ue = 80,
     d: "M42 88 L78 88 L85 105 L35 105 Z",
     anchors: [[42, 88], [78, 88], [85, 105], [35, 105]]
   }];
+// Measure the finished labels in the same CSS and font used by the animated text.
+function navigationPositions(width) {
+  const compact = width === 390;
+  const row = document.createElement("div");
+  row.style.cssText = "position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;display:inline-flex;width:max-content";
+  row.style.gap = compact ? "16px" : "32px";
+  const ids = compact ? ["nav0", "nav0~1", "nav0~2"] : ["nav0", "nav0~1", "nav0~2", "nav0~3"];
+  for (const id of ids) {
+    const label = document.createElement("span");
+    label.className = "el-text";
+    label.style.position = "static";
+    label.style.font = `${R.nav.weight} ${R.nav.size}px ${Lc(R.nav)}`;
+    label.textContent = layerText(id, "");
+    row.append(label);
+  }
+  document.body.append(row);
+  const bounds = row.getBoundingClientRect();
+  const left = compact ? width - 18 - bounds.width : 540;
+  const positions = [...row.children].map(label => left + label.getBoundingClientRect().left - bounds.left);
+  row.remove();
+  return positions;
+}
+
 function createScene(e) {
   const elements = [],
     tasks = [],
@@ -411,16 +434,18 @@ function createScene(e) {
         group: S,
         k: Me
       }, W));
-    }), $.copies.forEach(te => te.ids.forEach((Me, Ae) => {
+    }), $.copies.forEach((te, copyIndex) => te.ids.forEach((Me, Ae) => {
       const _ = byId.get(Me),
         j = byId.get(C[Ae]);
       _.kind === "text" && j.kind === "text" && _.text !== j.text && s("e:" + Me, _.y, {
         type: "edit",
         el: Me
-      }, X);
+      }, [X[copyIndex]]);
     })), groups.push($);
   }
+  const navX = navigationPositions(artboardWidth);
   if (artboardWidth === 390) return mobileScene({
+    navX,
     text: textLayer,
     rect: rect,
     path: path,
@@ -502,19 +527,9 @@ function createScene(e) {
     y: 24
   }], {
     add: !1
-  }), section("nav", 24, 88, !0), mark("mark", ue + 24, 45, 22), textLayer("brand", ue + 52, 44, "", R.brand), textLayer("nav0", 540, 46, "", R.nav), duplicate("nav", ["nav0"], [{
-    dx: 96,
-    dy: 0,
-    edits: []
-  }, {
-    dx: 192,
-    dy: 0,
-    edits: []
-  }, {
-    dx: 288,
-    dy: 0,
-    edits: []
-  }]), verticalRule("nav-div", In - 176, 24, 88), rect("nav-btn", In - 156, 36, 136, 40, {
+  }), section("nav", 24, 88, !0), mark("mark", ue + 24, 45, 22), textLayer("brand", ue + 52, 44, "", R.brand), textLayer("nav0", navX[0], 46, "", R.nav),
+  duplicate("nav", ["nav0"], navX.slice(1).map(x => ({ dx: x - navX[0], dy: 0, edits: [] }))),
+  verticalRule("nav-div", In - 176, 24, 88), rect("nav-btn", In - 156, 36, 136, 40, {
     r: 8,
     fill: O.ink
   }), textLayer("nav-btn-t", In - 156, 46, "", R.btn, {
@@ -633,19 +648,70 @@ function createScene(e) {
     dx: 168 * (C + 1),
     dy: 0,
     edits: []
-  }))), section("fhead", 772, 960), guide("g-feat", "x", Z, 790), guide("g-feat-r", "x", 760, 790), textLayer("f-title", Z, 834, "", R.h2, {
+  }))), section("experience", 772, 1412, !0), guide("g-price", "x", Z, 792), guide("g-price-r", "x", 760, 792), guide("g-plan", "x", 144, 992), textLayer("$-title", Z, 846, "", R.h2, {
+    w: 520,
+    snap: "g-price",
+    grow: !0
+  }), textLayer("$-lead", 760, 862, "", R.body, {
+    w: 380,
+    snap: "g-price-r"
+  });
+  const M = [rect("pc", 116, 982, 330, 398, {
+    r: 14,
+    fill: O.card,
+    stroke: O.line
+  })];
+  textLayer("pc-name", 144, 1010, "", he(16, 600, 1.3), {
+    deps: M,
+    snap: "g-plan"
+  }), textLayer("pc-price", 144, 1044, "", R.price, {
+    deps: M,
+    snap: "g-plan"
+  }), textLayer("pc-per", 144, 1098, "", R.small, {
+    deps: M
+  }), textLayer("pc-desc", 144, 1132, "", R.body, {
+    w: 274,
+    deps: M,
+    snap: "g-plan"
+  }), rect("pc-rule", 144, 1202, 274, 1, {
+    fill: O.line,
+    deps: M
+  }), textLayer("pc-f1", 144, 1220, "", R.item, {
+    deps: M
+  }), textLayer("pc-f2", 144, 1248, "", R.item, {
+    deps: M
+  }), textLayer("pc-f3", 144, 1276, "", R.item, {
+    deps: M
+  }), rect("pc-btn", 144, 1308, 274, 44, {
+    r: 8,
+    fill: O.ink,
+    deps: M
+  }), textLayer("pc-btn-t", 144, 1319, "", R.btn, {
+    w: 274,
+    align: "center",
+    deps: ["r:pc-btn"]
+  }), duplicate("plans", ["pc", "pc-name", "pc-price", "pc-per", "pc-desc", "pc-rule", "pc-f1", "pc-f2", "pc-f3", "pc-btn", "pc-btn-t"], [{
+    dx: 355,
+    dy: 0,
+    edits: []
+  }, {
+    dx: 710,
+    dy: 0,
+    edits: []
+  }]);
+  section("fhead", 1412, 1600), guide("g-feat", "x", Z, 1430), guide("g-feat-r", "x", 760, 1430), textLayer("f-title", Z, 1474, "", R.h2, {
     w: 580,
     snap: "g-feat",
     grow: !0
-  }), textLayer("f-lead", 760, 840, "", R.body, {
+  }), textLayer("f-lead", 760, 1480, "", R.body, {
     w: 380,
     snap: "g-feat-r"
-  }), section("fgrid", 960, 1440, !0), horizontalRule("f-mid", 1200), verticalRule("f-v1", 453, 960, 1440), verticalRule("f-v2", 826, 960, 1440), guide("g-cell", "x", ue + 36, 975), guide("g-cell-y", "y", 1e3, 975), textLayer("fc-title", ue + 36, 1e3, "", R.h3, {
+  }), section("fgrid", 1600, 2080, !0), horizontalRule("f-mid", 1840), verticalRule("f-v1", 453, 1600, 2080), verticalRule("f-v2", 826, 1600, 2080), guide("g-cell", "x", ue + 36, 1615), guide("g-cell-y", "y", 1640, 1615), textLayer("fc-title", ue + 36, 1640, "", R.h3, {
     snap: "g-cell-y"
-  }), textLayer("fc-body", ue + 36, 1036, "", R.body, {
+  }), textLayer("fc-type", ue + 36, 1676, "", he(16, 600, 1.3, O.ink), { w: 296, snap: "g-cell" }), textLayer("fc-body", ue + 36, 1730, "", R.body, {
     w: 296,
     snap: "g-cell"
-  }), duplicate("features", ["fc-title", "fc-body"], [{
+  }), duplicate("features", ["fc-title", "fc-type", "fc-body"], [{
     dx: 373,
     dy: 0,
     edits: []
@@ -665,41 +731,41 @@ function createScene(e) {
     dx: 746,
     dy: 240,
     edits: []
-  }]), section("code", 1440, 1920), verticalRule("c-div", 600, 1440, 1920), guide("g-code", "x", Z, 1460), guide("g-code-y", "y", 1772, 1600), textLayer("c-title", Z, 1522, "", R.h2, {
+  }]), section("code", 2080, 2560), verticalRule("c-div", 600, 2080, 2560), guide("g-code", "x", Z, 2100), guide("g-code-y", "y", 2412, 2240), textLayer("c-title", Z, 2162, "", R.h2, {
     w: 440,
     snap: "g-code",
     grow: !0
-  }), textLayer("c-body", Z, 1630, "", R.body, {
+  }), textLayer("c-body", Z, 2270, "", R.body, {
     w: 400,
     snap: "g-code"
-  }), textLayer("c-link", Z, 1772, "", lt(13, O.ink, 500), {
+  }), textLayer("c-link", Z, 2412, "", lt(13, O.ink, 500), {
     snap: "g-code-y"
   });
-  const g = rect("c-win", 640, 1488, 520, 384, {
+  const g = rect("c-win", 640, 2128, 520, 384, {
     r: 12,
     fill: O.code
   });
-  for (let S = 0; S < 3; S++) rect("c-dot" + S, 664 + S * 18, 1507, 10, 10, {
+  for (let S = 0; S < 3; S++) rect("c-dot" + S, 664 + S * 18, 2147, 10, 10, {
     r: 5,
     fill: "#30343A",
     deps: [g]
   });
-  textLayer("c-file", 1136 - textWidth("rolecall", R.codeDim), 1503, "", R.codeDim, {
+  textLayer("c-file", 1136 - textWidth("rolecall", R.codeDim), 2143, "", R.codeDim, {
     deps: [g]
   }), path("c-sep", [{
     x: 640,
-    y: 1536
+    y: 2176
   }, {
     x: 1160,
-    y: 1536
+    y: 2176
   }], {
     stroke: "#25282D",
     deps: [g]
-  }), rect("rolecall-screen", 647, 1542, 506, 316, { r: 6, fill: O.card, deps: [g] }), section("stats", 1920, 2120, !0);
-  for (const S of [360, 640, 920]) verticalRule("s-div" + S, S, 1920, 2120);
-  guide("g-stats", "y", 1960, 1930), guide("g-stats-x", "x", ue + 36, 1930), textLayer("st-n", ue + 36, 1960, "", R.stat, {
+  }), rect("rolecall-screen", 647, 2182, 506, 316, { r: 6, fill: O.card, deps: [g] }), section("stats", 2560, 2760, !0);
+  for (const S of [360, 640, 920]) verticalRule("s-div" + S, S, 2560, 2760);
+  guide("g-stats", "y", 2600, 2570), guide("g-stats-x", "x", ue + 36, 2570), textLayer("st-n", ue + 36, 2600, "", R.stat, {
     snap: "g-stats"
-  }), textLayer("st-l", ue + 36, 2028, "", R.body, {
+  }), textLayer("st-l", ue + 36, 2668, "", R.body, {
     w: 220,
     snap: "g-stats-x"
   }), duplicate("stats", ["st-n", "st-l"], [{
@@ -714,15 +780,15 @@ function createScene(e) {
     dx: 840,
     dy: 0,
     edits: []
-  }]), section("steps", 2120, 2640), guide("g-steps", "x", Z, 2140), guide("g-steps-c", "x", ue + 36, 2330), textLayer("p-title", Z, 2194, "", R.h2, {
+  }]), section("steps", 2760, 3280), guide("g-steps", "x", Z, 2780), guide("g-steps-c", "x", ue + 36, 2970), textLayer("p-title", Z, 2834, "", R.h2, {
     w: 640,
     snap: "g-steps",
     grow: !0
   });
-  const N = horizontalRule("p-mid", 2320);
-  verticalRule("p-v1", 453, 2320, 2640, [N]), verticalRule("p-v2", 826, 2320, 2640, [N]), textLayer("ps-t", ue + 36, 2364, "", he(26, 600, 1.2, O.ink, -.02), {
+  const N = horizontalRule("p-mid", 2960);
+  verticalRule("p-v1", 453, 2960, 3280, [N]), verticalRule("p-v2", 826, 2960, 3280, [N]), textLayer("ps-t", ue + 36, 3004, "", he(26, 600, 1.2, O.ink, -.02), {
     snap: "g-steps-c"
-  }), textLayer("ps-b", ue + 36, 2404, "", R.body, {
+  }), textLayer("ps-b", ue + 36, 3044, "", R.body, {
     w: 296,
     snap: "g-steps-c"
   }), duplicate("steps", ["ps-t", "ps-b"], [{
@@ -733,57 +799,8 @@ function createScene(e) {
     dx: 746,
     dy: 0,
     edits: []
-  }]), section("pricing", 2640, 3280, !0), guide("g-price", "x", Z, 2660), guide("g-price-r", "x", 760, 2660), guide("g-plan", "x", 144, 2860), textLayer("$-title", Z, 2714, "", R.h2, {
-    w: 520,
-    snap: "g-price",
-    grow: !0
-  }), textLayer("$-lead", 760, 2730, "", R.body, {
-    w: 380,
-    snap: "g-price-r"
-  });
-  const M = [rect("pc", 116, 2850, 330, 398, {
-    r: 14,
-    fill: O.card,
-    stroke: O.line
-  })];
-  return textLayer("pc-name", 144, 2878, "", he(16, 600, 1.3), {
-    deps: M,
-    snap: "g-plan"
-  }), textLayer("pc-price", 144, 2912, "", R.price, {
-    deps: M,
-    snap: "g-plan"
-  }), textLayer("pc-per", 144, 2966, "", R.small, {
-    deps: M
-  }), textLayer("pc-desc", 144, 3e3, "", R.body, {
-    w: 274,
-    deps: M,
-    snap: "g-plan"
-  }), rect("pc-rule", 144, 3070, 274, 1, {
-    fill: O.line,
-    deps: M
-  }), textLayer("pc-f1", 144, 3088, "", R.item, {
-    deps: M
-  }), textLayer("pc-f2", 144, 3116, "", R.item, {
-    deps: M
-  }), textLayer("pc-f3", 144, 3144, "", R.item, {
-    deps: M
-  }), rect("pc-btn", 144, 3176, 274, 44, {
-    r: 8,
-    fill: O.ink,
-    deps: M
-  }), textLayer("pc-btn-t", 144, 3187, "", R.btn, {
-    w: 274,
-    align: "center",
-    deps: ["r:pc-btn"]
-  }), duplicate("plans", ["pc", "pc-name", "pc-price", "pc-per", "pc-desc", "pc-rule", "pc-f1", "pc-f2", "pc-f3", "pc-btn", "pc-btn-t"], [{
-    dx: 355,
-    dy: 0,
-    edits: []
-  }, {
-    dx: 710,
-    dy: 0,
-    edits: []
-  }]), section("cta", 3280, 3690), verticalRule("cta-div", 800, 3280, 3690), guide("g-cta", "x", Z, 3300), guide("g-cta-r", "x", 840, 3300), textLayer("x-title", Z, 3352, "", R.h1, {
+  }]);
+  return section("cta", 3280, 3690), verticalRule("cta-div", 800, 3280, 3690), guide("g-cta", "x", Z, 3300), guide("g-cta-r", "x", 840, 3300), textLayer("x-title", Z, 3352, "", R.h1, {
     w: 560,
     snap: "g-cta",
     grow: !0
@@ -861,6 +878,16 @@ class BuildEngine {
       }
     }
     for (const n of t.groups) this.groups.set(n.id, n);
+  }
+  refreshNavigation(width) {
+    const positions = navigationPositions(width);
+    const copies = this.groups.get("nav")?.copies;
+    positions.forEach((x, index) => {
+      const layer = this.els.get(index ? "nav0~" + index : "nav0");
+      layer.x = x;
+      layer.v++;
+      if (copies && index) copies[index - 1].dx = x - positions[0];
+    });
   }
   makeCursor(x, y) {
     const id = this.nextId++;
@@ -1900,7 +1927,7 @@ function App() {
       }
     };
     query.addEventListener("change", install);
-    const fonts = ["400 16px Inter", "600 16px Inter", '400 16px "JetBrains Mono"'];
+    const fonts = ["400 16px Inter", "500 14px Inter", "600 16px Inter", '400 16px "JetBrains Mono"'];
     Promise.race([Promise.allSettled(fonts.map(f => document.fonts.load(f))), new Promise(resolve => setTimeout(resolve, 500))]).then(install);
     return () => {
       mounted = false;
