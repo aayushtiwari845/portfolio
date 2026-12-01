@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const logos: Record<string, string> = {
   "barclays-technology-developer": "/logos/barclays.svg",
-  "segmentriq-data-analytics": "/logos/segmentriq.jpg",
+  "segmentriq-data-analytics": "/logos/segmentriq-small.svg",
 };
 
 export function CompanyMark({ company }: { readonly company: string }) {

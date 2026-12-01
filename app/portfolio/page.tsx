@@ -1,4 +1,3 @@
-import { ConstructionSwarm } from "@/components/visuals/construction-swarm";
 import { DocumentHero } from "@/components/sections/document-hero";
 import {
   BackgroundSection,
@@ -46,7 +45,6 @@ const personJsonLd = {
 export default function Home() {
   return (
     <>
-      <ConstructionSwarm />
       <main className="page-shell home-document" id="main-content">
         <DocumentHero />
         <ExperienceSection />

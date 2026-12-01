@@ -78,9 +78,15 @@
   .resume-page .resume-header { border-block:1px solid var(--rule); padding-block:clamp(25px,4vw,56px); }
   .resume-page .resume-title { font-family:var(--font-display); letter-spacing:-.055em; }
   .resume-page .resume-section { padding-block:32px; }
-  .resume-entry-head h3:has(.company-mark) { display:flex; align-items:center; gap:10px; }
-  .resume-entry-head .company-mark,.entry-org .company-mark { flex:none; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#fff; border:1px solid #d7dade; border-radius:6px; }
-  .company-mark img { width:82%; height:82%; object-fit:contain; }
+  .entry-org:has(.company-mark), .resume-entry-head h3:has(.company-mark) {
+    display:flex; align-items:center; gap:10px;
+  }
+  .company-mark {
+    box-sizing:border-box; display:inline-grid; place-items:center; flex:none;
+    width:32px; height:32px; margin:0; border:1px solid #d7dade; border-radius:6px; background:#fff;
+  }
+  .company-mark img { display:block; width:24px; height:24px; max-width:none; object-fit:contain; }
+  .studio-node-icon .company-mark { width:30px; height:30px; border-radius:5px; }
   .print-resume { border:1px solid var(--rule); border-radius:5px; padding:5px 9px; background:var(--stock-2); color:var(--ink); font:inherit; cursor:pointer; }
   html[data-view="document"] .not-found-page { padding:clamp(28px,6vw,80px); }
   .footer-links { flex-wrap:wrap; }

@@ -24,7 +24,7 @@ html[data-view="document"]:has(.home-document) {
   & .header-actions { gap: 6px; }
   & .theme-toggle, & .command-trigger, & .menu-trigger { border-radius: 6px; }
   & .home-document { border-inline: 1px solid var(--rule); position: relative; padding-bottom: 0; }
-  & .home-document [data-reveal][data-motion-state] { opacity: 1; transform: none; transition: none; }
+  & .home-document { --settle-distance: 6px; --settle-duration: 400ms; }
   & .studio-hero { display: block; }
   & .studio-hero-main { display: grid; grid-template-columns: 1.18fr 1fr; min-height: 570px; }
   & .studio-intro { padding: 64px 36px 46px; border-right: 1px solid var(--rule); }
@@ -128,9 +128,6 @@ html[data-view="document"]:has(.home-document) {
   & .close-secondary { font-size: 12px; }
   & .close-secondary a, & .close-secondary button { border-color: var(--rule-strong); }
   & .site-footer { border: 0; width: var(--page); margin: 0 auto; padding: 26px 36px 72px; }
-  & .swarm-control { position: fixed; z-index: 97; bottom: 18px; right: 22px; display: flex; align-items: center; gap: 10px; min-height: 38px; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 13px; background: var(--stock); color: var(--ink-3); font: 10px/1.5 var(--font-figure); box-shadow: 0 2px 8px #00000008; cursor: pointer; }
-  & .swarm-control-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-  & [data-assembly="building"]:is(.studio-eyebrow, .studio-lead, .doc-title, .work-title, #studio-title) { clip-path: inset(0 calc(100% * (1 - var(--assembly-progress, 1))) 0 0); }
   & :focus-visible { outline-color: var(--accent); }
 }
 html[data-view="document"][data-theme="dark"]:has(.home-document) {
@@ -197,7 +194,6 @@ html[data-view="document"][data-theme="dark"]:has(.home-document) {
     & .close-title { font-size: 40px; }
     & .close-email { font-size: 17px; overflow-wrap: anywhere; }
     & .site-footer { padding: 24px 23px 78px; }
-    & .swarm-control { bottom: 10px; right: 16px; font-size: 9px; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

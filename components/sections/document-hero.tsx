@@ -8,23 +8,23 @@ export function DocumentHero() {
     <section className="studio-hero" aria-labelledby="studio-title">
       <div className="studio-hero-main">
         <div className="studio-intro">
-          <p className="studio-eyebrow" data-assemble>{portfolio.identity.displayName} / Software & AI engineering</p>
-          <h1 id="studio-title" data-assemble>Backend systems.<br />Applied intelligence.</h1>
-          <p className="studio-lead" data-assemble>{portfolio.identity.introduction}</p>
-          <div className="studio-actions" data-assemble>
+          <p className="studio-eyebrow">{portfolio.identity.displayName} / Software & AI engineering</p>
+          <h1 id="studio-title">Backend systems.<br />Applied intelligence.</h1>
+          <p className="studio-lead">{portfolio.identity.introduction}</p>
+          <div className="studio-actions">
             <Link href="#experience" className="studio-button">View experience <span aria-hidden="true">↗</span></Link>
             <Link href="/resume" className="studio-button studio-button-secondary">Read my résumé</Link>
           </div>
           <p className="studio-availability"><span />{portfolio.identity.availability}</p>
         </div>
         <nav className="studio-system" aria-label="Experience and projects">
-          <div className="studio-dispatch" data-assemble>
+          <div className="studio-dispatch">
             <strong>Engineering experience</strong>
             <span>{portfolio.experiences.length} internships</span>
           </div>
           <div className="studio-nodes">
             {portfolio.experiences.map(experience => (
-              <Link data-assemble href={`#${experience.id}`} className="studio-node" key={experience.id}>
+              <Link href={`#${experience.id}`} className="studio-node" key={experience.id}>
                 <span className="studio-node-icon" aria-hidden="true">
                   {experience.id === "makeflow-backend-developer" ? <BriefcaseBusiness size={16} /> : <CompanyMark company={experience.id} />}
                 </span>
@@ -35,7 +35,7 @@ export function DocumentHero() {
                 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             ))}
-            <Link data-assemble href="#work" className="studio-node">
+            <Link href="#work" className="studio-node">
               <span className="studio-node-icon" aria-hidden="true"><FolderOpen size={16} /></span>
               <span className="studio-node-copy"><strong>Selected projects</strong><span className="studio-node-domain">{projects.length} case studies</span></span>
               <ArrowUpRight size={14} aria-hidden="true" />
